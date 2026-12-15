@@ -1,0 +1,16 @@
+{
+  "name": "com.scotttongue.editor",
+  "version": "0.1.0",
+  "displayName": "P4 Lite",
+  "description": "Lightweight Perforce integration for Unity Editor (check out, add, move, delete, revert, submit, get latest) with lock and out-of-date warnings. Runs in the background so the editor stays responsive. Works alongside P4V; it doesn't replace it.",
+  "unity": "2021.3",
+  "keywords": [
+    "perforce",
+    "p4",
+    "version control"
+  ],
+  "author": {
+    "name": "Scott Tongue"
+  },
+  "license": "MIT"
+}
