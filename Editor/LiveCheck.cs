@@ -101,11 +101,31 @@ namespace P4Lite.Editor
         /// <summary>One Console line for a refused file.</summary>
         internal static string Line(string outcome, string assetPath) => $"[P4] {k_NoAnswer} {assetPath}: {outcome}";
 
+        /// <summary>What uses the cache when the server is slow, for the notes below.</summary>
+        internal const string k_CacheFallback =
+            "If the server is slow to answer, saving, moving and deleting decide from this information.";
+
         /// <summary>
-        /// The note for Preferences and badge tooltips: the display comes from the background refresh, actions don't.
+        /// The note under the checkbox in Preferences while the option is off, when actions can fall back to the cache.
         /// </summary>
-        internal static string DisplayNote(int refreshSeconds) =>
-            $"Display may be up to {refreshSeconds} s old; actions always check the server.";
+        internal static string PreferencesNote(int refreshSeconds) =>
+            $"Badges and the Inspector line come from the background refresh, so they can be up to " +
+            $"{Duration(refreshSeconds)} out of date. {k_CacheFallback}";
+
+        /// <summary>The shorter note added to badge tooltips while the option is off.</summary>
+        internal static string TooltipNote(int refreshSeconds) =>
+            $"This can be up to {Duration(refreshSeconds)} out of date. {k_CacheFallback}";
+
+        /// <summary>"2 minutes", "1 minute" or "45 seconds". Whole minutes are said in minutes.</summary>
+        internal static string Duration(int seconds)
+        {
+            if (seconds >= 60 && seconds % 60 == 0)
+            {
+                int minutes = seconds / 60;
+                return minutes == 1 ? "1 minute" : $"{minutes} minutes";
+            }
+            return seconds == 1 ? "1 second" : $"{seconds} seconds";
+        }
 
         /// <summary>
         /// Message for files whose check out failed with an error (not a lock and not a timeout). Nothing is saved

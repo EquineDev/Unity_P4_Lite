@@ -27,7 +27,8 @@ namespace P4Lite.Editor
         // Created on first use, because EditorStyles isn't ready in the static constructor. Indexed by P4BadgeKind.
         private static readonly GUIStyle[] s_ActionStyles = new GUIStyle[s_Tooltips.Length];
 
-        // With Always Check the Server, a note that badges can be stale. Rebuilt when the setting changes.
+        // Without Always Check the Server, a note that badges can be stale and actions may use them. Rebuilt when the
+        // setting changes.
         private static string s_DisplayNote;
         private static bool s_DisplayNoteKnown;
 
@@ -55,14 +56,14 @@ namespace P4Lite.Editor
         }
 
         /// <summary>
-        /// Gets the cached tooltip for a badge. With <see cref="P4Settings.AlwaysCheckServer"/> it adds that the badge
-        /// may be stale but actions aren't.
+        /// Gets the cached tooltip for a badge. Without <see cref="P4Settings.AlwaysCheckServer"/> it adds that the
+        /// badge may be stale and that slow-server fallbacks use it.
         /// </summary>
         internal static GUIContent TooltipContent(P4BadgeKind kind, string detail)
         {
             if (!s_DisplayNoteKnown)
             {
-                s_DisplayNote = P4Settings.AlwaysCheckServer ? LiveCheck.DisplayNote(P4Settings.PeriodicRefreshSeconds) : null;
+                s_DisplayNote = !P4Settings.AlwaysCheckServer ? LiveCheck.TooltipNote(P4Settings.PeriodicRefreshSeconds) : null;
                 s_DisplayNoteKnown = true;
             }
             var cache = s_Tooltips[(int)kind];

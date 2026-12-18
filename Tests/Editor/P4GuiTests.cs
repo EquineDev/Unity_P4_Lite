@@ -5,6 +5,36 @@ namespace P4Lite.Editor.Tests
     /// <summary>Tests for the tooltip cache in <see cref="P4Gui"/>.</summary>
     internal class P4GuiTests
     {
+        private bool m_OldAlwaysCheck;
+
+        // With the option on there's no out-of-date note, so the tooltips below are the legend's alone.
+        [SetUp]
+        public void SetUp()
+        {
+            m_OldAlwaysCheck = P4Settings.AlwaysCheckServer;
+            P4Settings.AlwaysCheckServer = true;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            P4Settings.AlwaysCheckServer = m_OldAlwaysCheck;
+        }
+
+        [Test]
+        public void TooltipContent_AddsTheOutOfDateNote_OnlyWhileAlwaysCheckServerIsOff()
+        {
+            var legend = P4Colors.Tooltip(P4BadgeKind.Edit, null);
+            Assert.AreEqual(legend, P4Gui.TooltipContent(P4BadgeKind.Edit, null).tooltip);
+
+            P4Settings.AlwaysCheckServer = false;
+            Assert.AreEqual(legend + "\n" + LiveCheck.TooltipNote(P4Settings.PeriodicRefreshSeconds),
+                P4Gui.TooltipContent(P4BadgeKind.Edit, null).tooltip);
+
+            P4Settings.AlwaysCheckServer = true;
+            Assert.AreEqual(legend, P4Gui.TooltipContent(P4BadgeKind.Edit, null).tooltip);
+        }
+
         [Test]
         public void TooltipContent_IsReusedForTheSameStateAndDetail()
         {

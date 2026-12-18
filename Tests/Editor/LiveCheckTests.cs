@@ -57,9 +57,23 @@ namespace P4Lite.Editor.Tests
         }
 
         [Test]
-        public void DisplayNote_SaysHowOldBadgesCanBe()
+        public void Notes_SayWhatCanBeOutOfDateAndWhatUsesIt()
         {
-            Assert.AreEqual("Display may be up to 120 s old; actions always check the server.", LiveCheck.DisplayNote(120));
+            Assert.AreEqual("Badges and the Inspector line come from the background refresh, so they can be up to " +
+                            "2 minutes out of date. If the server is slow to answer, saving, moving and deleting decide " +
+                            "from this information.", LiveCheck.PreferencesNote(120));
+            Assert.AreEqual("This can be up to 2 minutes out of date. If the server is slow to answer, saving, moving " +
+                            "and deleting decide from this information.", LiveCheck.TooltipNote(120));
+        }
+
+        [Test]
+        public void Duration_UsesMinutesOnlyForWholeMinutes()
+        {
+            Assert.AreEqual("1 minute", LiveCheck.Duration(60));
+            Assert.AreEqual("5 minutes", LiveCheck.Duration(300));
+            Assert.AreEqual("90 seconds", LiveCheck.Duration(90));
+            Assert.AreEqual("45 seconds", LiveCheck.Duration(45));
+            Assert.AreEqual("1 second", LiveCheck.Duration(1));
         }
 
         [Test]

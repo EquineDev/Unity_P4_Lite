@@ -29,7 +29,8 @@ namespace P4Lite.Editor
         // Kept for the editor session.
         private const string k_AdvancedOpenKey = "P4Lite.Preferences.AdvancedOpen";
 
-        // The "display may be old" note, rebuilt when the refresh interval changes.
+        // The "badges may be old and actions may use them" note, shown while the option is off. Rebuilt when the
+        // refresh interval changes.
         private static int s_DisplayNoteSeconds = -1;
         private static string s_DisplayNote;
 
@@ -427,13 +428,13 @@ namespace P4Lite.Editor
                 P4Settings.AlwaysCheckServer = newValue;
             }
             Explain(LiveCheck.k_Help);
-            if (newValue)
+            if (!newValue)
             {
                 var seconds = P4Settings.PeriodicRefreshSeconds;
                 if (seconds != s_DisplayNoteSeconds)
                 {
                     s_DisplayNoteSeconds = seconds;
-                    s_DisplayNote = LiveCheck.DisplayNote(seconds);
+                    s_DisplayNote = LiveCheck.PreferencesNote(seconds);
                 }
                 Explain(s_DisplayNote);
             }
