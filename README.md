@@ -78,7 +78,7 @@ P4 Lite sits between the two:
 **From Git (recommended):** in Unity, open *Window → Package Manager → + → Add package from git URL…* and enter:
 
 ```
-https://github.com/<github-user>/<repo>.git?path=/Packages/<package-id>#v0.1.0
+https://github.com/EquineDev/Unity_P4_Lite
 ```
 
 Replace the tag (`#v0.1.0`) with the version you want. Leave it off to always get the latest.
